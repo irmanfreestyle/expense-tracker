@@ -5,6 +5,7 @@ import type { MainTabParamList } from '@/core/navigation/types';
 import { AnalyticsScreen } from '@/features/analytics';
 import { LabelListScreen } from '@/features/labels';
 import { HomeScreen } from '@/features/transactions';
+import { ThemeToggle } from '@/shared/components/actions/ThemeToggle';
 
 import { PaperTabBar } from './PaperTabBar';
 
@@ -27,7 +28,7 @@ export const MainTabNavigator = () => (
     <Tab.Screen
       name="Home"
       component={HomeScreen}
-      options={{ title: 'Transactions', tabBarLabel: 'Home', tabBarIcon: (props) => <TabIcon {...props} icon="home-variant-outline" focusedIcon="home-variant" /> }}
+      options={{ title: 'Transactions', tabBarLabel: 'Home', headerRight: () => <ThemeToggle />, tabBarIcon: (props) => <TabIcon {...props} icon="home-variant-outline" focusedIcon="home-variant" /> }}
     />
     <Tab.Screen
       name="Analytics"

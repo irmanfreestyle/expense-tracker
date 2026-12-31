@@ -1,4 +1,4 @@
-export const palette = {
+export const lightPalette = {
   primary: '#1E90FF', // dodgerblue
   primaryContainer: '#D6EAFF', // secondary blue
   background: '#FFFFFF',
@@ -13,4 +13,28 @@ export const palette = {
   textSecondary: '#6B7280',
   white: '#FFFFFF',
   unlabeled: '#9E9E9E',
+};
+
+export type Palette = typeof lightPalette;
+
+export const darkPalette: Palette = {
+  primary: '#1E90FF',
+  primaryContainer: '#16324F',
+  background: '#121417',
+  surface: '#1E2125',
+  surfaceVariant: '#2A2E33',
+  outline: '#3C4148',
+  expense: '#EF5350',
+  expenseContainer: '#3A1C1C',
+  income: '#66BB6A',
+  incomeContainer: '#1A3320',
+  textPrimary: '#F1F3F5',
+  textSecondary: '#A0A7B1',
+  white: '#FFFFFF',
+  unlabeled: '#9E9E9E',
+};
+
+/** Theme-independent colors (identical in light and dark). */
+export const palette = {
+  unlabeled: lightPalette.unlabeled,
 } as const;
