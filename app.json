@@ -2,7 +2,7 @@
   "expo": {
     "name": "Expense Tracker",
     "slug": "expense-tracker",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "automatic",
@@ -32,6 +32,31 @@
           "imageWidth": 120,
           "resizeMode": "contain",
           "backgroundColor": "#1E90FF"
+        }
+      ],
+      [
+        "expo-widgets",
+        {
+          "enableAndroid": true,
+          "widgets": [
+            {
+              "name": "ExpenseSummary",
+              "displayName": "Monthly summary",
+              "description": "This month's income and expense, with a quick add button",
+              "ios": {
+                "supportedFamilies": [
+                  "systemMedium"
+                ]
+              },
+              "android": {
+                "targetCellWidth": 4,
+                "targetCellHeight": 2,
+                "minWidth": 250,
+                "minHeight": 110,
+                "initialLayout": "./src/features/widget/ExpenseSummaryWidget.tsx"
+              }
+            }
+          ]
         }
       ]
     ],

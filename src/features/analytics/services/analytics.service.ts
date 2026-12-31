@@ -4,7 +4,7 @@ import { monthRange, monthsRange } from '@/core/utils/date';
 
 import type { AnalyticsRepository } from '../data/analytics.repository';
 import { buildTrend, pickTop, sumAmounts } from '../domain/analytics.calculations';
-import type { AnalyticsReport } from '../domain/analytics.types';
+import type { AnalyticsReport, MonthTotals } from '../domain/analytics.types';
 
 export const TREND_MONTH_COUNT = 6;
 
@@ -12,6 +12,8 @@ const UNLABELED = { name: 'Unlabeled', color: palette.unlabeled };
 
 export interface AnalyticsService {
   getMonthlyReport(month: YearMonth): Promise<AnalyticsReport>;
+  /** Income and expense per month for `count` months ending with `endMonth`, oldest first. */
+  getMonthlyTotals(endMonth: YearMonth, count: number): Promise<MonthTotals[]>;
 }
 
 export const createAnalyticsService = (repository: AnalyticsRepository): AnalyticsService => ({
@@ -32,5 +34,10 @@ export const createAnalyticsService = (repository: AnalyticsRepository): Analyti
       topExpenseLabel: pickTop(expenseByLabel),
       topIncomeLabel: pickTop(incomeByLabel),
     };
+  },
+
+  async getMonthlyTotals(endMonth, count) {
+    const rows = await repository.monthlyTotals(monthsRange(endMonth, count));
+    return buildTrend(rows, endMonth, count);
   },
 });
