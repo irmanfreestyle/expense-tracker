@@ -1,11 +1,12 @@
-import { Button, Column, Row, Text, TextButton } from '@expo/ui/jetpack-compose';
+import { Box, Button, Column, Row, Spacer, Text, TextButton } from '@expo/ui/jetpack-compose';
 import {
   background,
   cornerRadius,
   fillMaxSize,
   fillMaxWidth,
+  height,
   openURL,
-  paddingAll,
+  padding,
 } from '@expo/ui/jetpack-compose/modifiers';
 import { createWidget, type WidgetEnvironment } from 'expo-widgets';
 
@@ -30,20 +31,8 @@ const ExpenseSummaryWidget = (props: ExpenseSummaryWidgetProps, environment: Wid
   'widget';
   const dark = environment.colorScheme === 'dark';
   const colors = dark
-    ? {
-        bg: '#1E2125',
-        text: '#F1F3F5',
-        muted: '#A0A7B1',
-        income: '#66BB6A',
-        expense: '#EF5350',
-      }
-    : {
-        bg: '#FFFFFF',
-        text: '#111111',
-        muted: '#6B7280',
-        income: '#2E7D32',
-        expense: '#E53935',
-      };
+    ? { bg: '#1E2125', text: '#F1F3F5', muted: '#A0A7B1', income: '#66BB6A', expense: '#EF5350' }
+    : { bg: '#FFFFFF', text: '#111111', muted: '#6B7280', income: '#2E7D32', expense: '#E53935' };
   const primary = '#1E90FF';
   const addUrl = 'expensetracker://transactions/new';
 
@@ -51,12 +40,14 @@ const ExpenseSummaryWidget = (props: ExpenseSummaryWidgetProps, environment: Wid
   const index = Math.min(Math.max(props.index, 0), Math.max(last, 0));
   const month = props.months[index];
 
+  // Android widgets ignore spaceBetween and weight, so spacing is explicit and the two totals sit
+  // in overlapping full-width boxes: one aligned to the start, the other to the end.
   return (
     <Column
-      verticalArrangement="spaceBetween"
-      modifiers={[fillMaxSize(), background(colors.bg), cornerRadius(20), paddingAll(12)]}
+      verticalAlignment="center"
+      modifiers={[fillMaxSize(), background(colors.bg), cornerRadius(20), padding(16, 20, 16, 20)]}
     >
-      <Row horizontalArrangement="spaceBetween" verticalAlignment="center" modifiers={[fillMaxWidth()]}>
+      <Row horizontalArrangement="center" verticalAlignment="center" modifiers={[fillMaxWidth()]}>
         <TextButton enabled={index > 0} onClick={() => ({ index: index - 1 })}>
           <Text color={primary}>‹</Text>
         </TextButton>
@@ -68,24 +59,32 @@ const ExpenseSummaryWidget = (props: ExpenseSummaryWidgetProps, environment: Wid
         </TextButton>
       </Row>
 
-      <Row horizontalArrangement="spaceBetween" modifiers={[fillMaxWidth()]}>
-        <Column>
-          <Text color={colors.muted} style={{ fontSize: 12 }}>
-            Income
-          </Text>
-          <Text color={colors.income} style={{ fontWeight: 'bold', fontSize: 16 }}>
-            {month ? month.income : '-'}
-          </Text>
-        </Column>
-        <Column horizontalAlignment="end">
-          <Text color={colors.muted} style={{ fontSize: 12 }}>
-            Expense
-          </Text>
-          <Text color={colors.expense} style={{ fontWeight: 'bold', fontSize: 16 }}>
-            {month ? month.expense : '-'}
-          </Text>
-        </Column>
-      </Row>
+      <Spacer modifiers={[height(12)]} />
+
+      <Box modifiers={[fillMaxWidth()]}>
+        <Box contentAlignment="centerStart" modifiers={[fillMaxWidth()]}>
+          <Column>
+            <Text color={colors.muted} style={{ fontSize: 12 }}>
+              Income
+            </Text>
+            <Text color={colors.income} style={{ fontWeight: 'bold', fontSize: 16 }}>
+              {month ? month.income : '-'}
+            </Text>
+          </Column>
+        </Box>
+        <Box contentAlignment="centerEnd" modifiers={[fillMaxWidth()]}>
+          <Column horizontalAlignment="end">
+            <Text color={colors.muted} style={{ fontSize: 12 }}>
+              Expense
+            </Text>
+            <Text color={colors.expense} style={{ fontWeight: 'bold', fontSize: 16 }}>
+              {month ? month.expense : '-'}
+            </Text>
+          </Column>
+        </Box>
+      </Box>
+
+      <Spacer modifiers={[height(16)]} />
 
       <Button
         colors={{ containerColor: primary, contentColor: '#FFFFFF' }}
