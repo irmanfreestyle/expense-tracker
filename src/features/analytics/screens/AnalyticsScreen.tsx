@@ -30,8 +30,7 @@ export const AnalyticsScreen = () => {
   };
 
   return (
-    <Screen scroll padded contentStyle={styles.content}>
-      <MonthSelector value={month} onChange={setMonth} />
+    <Screen scroll padded contentStyle={styles.content} header={<MonthSelector value={month} onChange={setMonth} />}>
       {renderBody()}
     </Screen>
   );

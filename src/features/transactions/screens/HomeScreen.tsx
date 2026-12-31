@@ -44,7 +44,7 @@ export const HomeScreen = ({ navigation }: MainTabScreenProps<'Home'>) => {
   };
 
   return (
-    <Screen>
+    <Screen header={<MonthSelector value={month} onChange={setMonth} />}>
       <TransactionList
         sections={sections}
         labelsById={labelsById}
@@ -54,7 +54,6 @@ export const HomeScreen = ({ navigation }: MainTabScreenProps<'Home'>) => {
         bottomInset={ADD_FAB_CLEARANCE}
         header={
           <View style={[styles.header, { paddingHorizontal: theme.spacing.md }]}>
-            <MonthSelector value={month} onChange={setMonth} />
             <BalanceSummaryCard summary={summary} />
             <TransactionTypeFilter value={filter} onChange={setFilter} />
           </View>
@@ -67,5 +66,5 @@ export const HomeScreen = ({ navigation }: MainTabScreenProps<'Home'>) => {
 };
 
 const styles = StyleSheet.create({
-  header: { gap: 12, paddingBottom: 4 },
+  header: { gap: 12, paddingTop: 4, paddingBottom: 4 },
 });
